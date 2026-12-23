@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
@@ -22,29 +22,32 @@
     "chart.js": "^4.5.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.374.0",
-    "next": "14.2.3",
-    "node-appwrite": "^21.1.0",
+    "lucide-react": "^1.95.0",
+    "next": "^16.5.3",
+    "node-appwrite": "^33.1.0",
     "query-string": "^9.2.2",
-    "react": "^18",
+    "react": "^19.3.1",
     "react-chartjs-2": "^5.3.0",
     "react-countup": "^6.5.3",
-    "react-dom": "^18",
+    "react-dom": "^19.3.1",
     "react-hook-form": "^7.68.0",
     "server-only": "^0.0.1",
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7",
-    "zod": "^4.2.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

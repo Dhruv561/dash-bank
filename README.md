@@ -10,7 +10,7 @@ Next.js, React, TypeScript, Tailwind CSS and Appwrite. Plaid (bank data) and Dwo
 
 ## Run it locally
 
-Needs Node 22.12 or newer.
+Needs Node 24 (see `.nvmrc`).
 
 ```bash
 npm install

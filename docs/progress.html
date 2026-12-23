@@ -23,12 +23,12 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end
 details{margin-top:8px}summary{cursor:pointer}code{display:block;margin-top:6px;overflow-wrap:anywhere}
 footer{margin-top:36px;color:var(--mute);font-size:13px}
 </style></head><body><main>
-<header><h1>Dash Bank progress</h1><p>0 of 19 steps done, 0 in progress, 1 in review, 3 ready, 15 blocked</p></header>
-<div class="bar" role="img" aria-label="0 of 19 steps done"><i class="in-review" title="S01"></i><i class="ready" title="H1"></i><i class="blocked" title="S02"></i><i class="blocked" title="S03"></i><i class="blocked" title="S04"></i><i class="ready" title="H2"></i><i class="blocked" title="S05"></i><i class="blocked" title="S06"></i><i class="blocked" title="S07"></i><i class="blocked" title="S08"></i><i class="blocked" title="S09"></i><i class="blocked" title="S10"></i><i class="blocked" title="S11"></i><i class="ready" title="H3"></i><i class="blocked" title="S12"></i><i class="blocked" title="S13"></i><i class="blocked" title="H4"></i><i class="blocked" title="S14"></i><i class="blocked" title="H5"></i></div>
+<header><h1>Dash Bank progress</h1><p>1 of 19 steps done, 0 in progress, 1 in review, 3 ready, 14 blocked</p></header>
+<div class="bar" role="img" aria-label="1 of 19 steps done"><i class="done" title="S01"></i><i class="ready" title="H1"></i><i class="in-review" title="S02"></i><i class="blocked" title="S03"></i><i class="blocked" title="S04"></i><i class="ready" title="H2"></i><i class="blocked" title="S05"></i><i class="blocked" title="S06"></i><i class="blocked" title="S07"></i><i class="blocked" title="S08"></i><i class="blocked" title="S09"></i><i class="blocked" title="S10"></i><i class="blocked" title="S11"></i><i class="ready" title="H3"></i><i class="blocked" title="S12"></i><i class="blocked" title="S13"></i><i class="blocked" title="H4"></i><i class="blocked" title="S14"></i><i class="blocked" title="H5"></i></div>
 <div class="next"><section><h2>You can do now</h2><ul><li><b>H1</b> GitHub protection + Appwrite project <span class="pill ready">Ready</span></li><li><b>H2</b> Plaid + Dwolla sandbox accounts <span class="pill ready">Ready</span></li><li><b>H3</b> Sentry project <span class="pill ready">Ready</span></li></ul></section>
-<section><h2>Claude can do now</h2><ul><li><b>S01</b> Baseline: save WIP, secret guards, CI, green build <span class="pill in-review">In review</span></li></ul></section></div>
-<section class="phase"><div><h2>Foundation</h2><span>0/4 done</span></div><ul class="grid"><li class="card in-review">
-  <div class="top"><b>S01</b><span class="pill">In review</span></div>
+<section><h2>Claude can do now</h2><ul><li><b>S02</b> Upgrade to Next 16 / React 19 <span class="pill in-review">In review</span></li></ul></section></div>
+<section class="phase"><div><h2>Foundation</h2><span>1/4 done</span></div><ul class="grid"><li class="card done">
+  <div class="top"><b>S01</b><span class="pill">Done</span></div>
   <p class="what">Baseline: save WIP, secret guards, CI, green build</p>
   <p class="meta"><span class="who claude">Claude</span></p>
   <details><summary>Done when</summary><p>CI is green; a test commit of a dummy env file is refused; git ls-files | grep env shows only .env.example.</p><code>chore/baseline</code></details>
@@ -37,10 +37,10 @@ footer{margin-top:36px;color:var(--mute);font-size:13px}
   <p class="what">GitHub protection + Appwrite project</p>
   <p class="meta"><span class="who you">You</span> Partly needs S01 merged (GitHub part)</p>
   
-</li><li class="card blocked">
-  <div class="top"><b>S02</b><span class="pill">Blocked</span></div>
+</li><li class="card in-review">
+  <div class="top"><b>S02</b><span class="pill">In review</span></div>
   <p class="what">Upgrade to Next 16 / React 19</p>
-  <p class="meta"><span class="who claude">Claude</span> Waiting on S01</p>
+  <p class="meta"><span class="who claude">Claude</span></p>
   <details><summary>Done when</summary><p>npm run check is green; no critical/high npm audit findings in production deps, or each is explained in the PR; before/after screenshots of every page match on desktop and mobile.</p><code>chore/next-16</code></details>
 </li><li class="card blocked">
   <div class="top"><b>S03</b><span class="pill">Blocked</span></div>
