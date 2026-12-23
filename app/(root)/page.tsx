@@ -2,13 +2,10 @@ import React from "react";
 import HeaderBox from "@/components/HeaderBox";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
 import RightSidebar from "@/components/RightSidebar";
+import { mockBanks, mockUser } from "@/lib/mock-data";
 
 const Home = () => {
-  const loggedIn = {
-    firstName: "Dhruv",
-    lastName: "Verma",
-    email: "dhruv@gmail.com",
-  };
+  const loggedIn = mockUser;
   return (
     <section className="home">
       <div className="home-content">
@@ -31,7 +28,7 @@ const Home = () => {
       <RightSidebar
         user={loggedIn}
         transactions={[]}
-        banks={[{ currentBalance: 125.4 }, { currentBalance: 125.4 }]}
+        banks={mockBanks}
       />
     </section>
   );

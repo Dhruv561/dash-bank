@@ -216,6 +216,12 @@ export const authFormSchema = (type: string) =>
         : z
             .string("Enter valid address")
             .max(50, "Address must be at most 50 characters long"),
+    city:
+      type === "sign-in"
+        ? z.string().optional()
+        : z
+            .string("Enter valid city")
+            .max(15, "City must be at most 15 characters long"),
     state:
       type === "sign-in"
         ? z.string().optional()
