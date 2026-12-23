@@ -1,13 +1,14 @@
 import MobileNav from "@/components/MobileNav";
 import Sidebar from "@/components/Sidebar";
 import Image from "next/image";
+import { mockUser } from "@/lib/mock-data";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const loggedIn = { firstName: "Dhruv", lastName: "Verma" };
+  const loggedIn = mockUser;
 
   return (
     <main className="flex h-screen w-full font-inter">
