@@ -12,9 +12,9 @@ Token figures are planning estimates, not measurements.
 
 | ID | What | Owner | Needs | Branch | Est. tokens | Status |
 |---|---|---|---|---|---|---|
-| S01 | Baseline: save WIP, secret guards, CI, green build | 🤖 | - | `chore/baseline` | 100k | in review |
+| S01 | Baseline: save WIP, secret guards, CI, green build | 🤖 | - | `chore/baseline` | 100k | done |
 | H1 | GitHub protection + Appwrite project | 👤 | S01 merged (GitHub part) | - | - | todo |
-| S02 | Upgrade to Next 16 / React 19 | 🤖 | S01 | `chore/next-16` | 120k | todo |
+| S02 | Upgrade to Next 16 / React 19 | 🤖 | S01 | `chore/next-16` | 120k | in review |
 | S03 | Appwrite schema script + server data layer | 🤝 run script | S02, H1 | `feat/appwrite-data-layer` | 120k | todo |
 | S04 | Auth: sign up, sign in, log out, route guard | 🤝 smoke test | S03 | `feat/auth` | 130k | todo |
 | H2 | Plaid + Dwolla sandbox accounts | 👤 | - | - | - | todo |
@@ -247,6 +247,7 @@ Pick any, one session each: sidebar search · transaction filters · "My budgets
 
 - 2026-12-23: plan created.
 - 2026-12-23: S01: Vitest pinned to 3.x (5.x does not support local Node 23; revisit in S02). CI runs Node 22 until S02. Mock user and banks live in `lib/mock-data.ts`; S08 removes it.
+- 2026-12-23: S02: Next 16.5, React 19.3, Node 24, Vitest 5. ESLint stays on 9 (deprecated) because the react, import and jsx-a11y plugins in `eslint-config-next` do not support 10 yet. TypeScript stays on 5 (`eslint-config-next` needs <6.1); `@hookform/resolvers` stays on 5.
 
 ## 8. Research index
 
