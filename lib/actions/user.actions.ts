@@ -27,7 +27,7 @@ export const signUp = async (userData: SignUpParams) => {
       email,
       password,
     });
-    cookies().set("appwrite-session", session.secret, {
+    (await cookies()).set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
       sameSite: "strict",
