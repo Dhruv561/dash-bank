@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dash Bank progress</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f9fc;--card:#fff;--ink:#101828;--mute:#526077;--line:#dfe4ec;--blue:#0166d6;--green:#067647;--amber:#93500a;--soft:#e8f2ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d131d;--card:#161e2b;--ink:#eef2f8;--mute:#a3b0c4;--line:#2b3647;--blue:#6db3ff;--green:#5fd39a;--amber:#f3b866;--soft:#17304e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:32px 20px 56px}h1{font:600 30px/1.2 "IBM Plex Serif",Georgia,serif;margin:0}
+h2{font-size:16px;margin:0}ul{list-style:none;margin:0;padding:0}p{margin:0}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px}header p{color:var(--mute)}
+.bar{display:flex;gap:3px;margin:20px 0 28px}.bar i{flex:1;height:12px;border-radius:3px;background:var(--line)}
+.bar .done{background:var(--green)}.bar .in-progress,.bar .in-review{background:var(--amber)}.bar .ready{background:var(--blue)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:36px}
+.next section{background:var(--soft);border-radius:12px;padding:16px 18px}.next li{margin-top:8px}
+.phase{margin-top:28px}.phase>div{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}.phase>div span{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card.ready{border-color:var(--blue)}.card.in-progress,.card.in-review{border-color:var(--amber)}.card.done{border-color:var(--green)}
+.top{display:flex;justify-content:space-between;align-items:center}.what{font-weight:600;margin:6px 0}
+.meta,details{font-size:13px;color:var(--mute)}.who{font-weight:600;color:var(--ink)}
+.pill{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}.ready .pill,.pill.ready{color:var(--blue)}
+.done .pill{color:var(--green)}.in-progress .pill,.in-review .pill,.pill.in-progress,.pill.in-review{color:var(--amber)}
+details{margin-top:8px}summary{cursor:pointer}code{display:block;margin-top:6px;overflow-wrap:anywhere}
+footer{margin-top:36px;color:var(--mute);font-size:13px}
+</style></head><body><main>
+<header><h1>Dash Bank progress</h1><p>0 of 19 steps done, 0 in progress, 1 in review, 3 ready, 15 blocked</p></header>
+<div class="bar" role="img" aria-label="0 of 19 steps done"><i class="in-review" title="S01"></i><i class="ready" title="H1"></i><i class="blocked" title="S02"></i><i class="blocked" title="S03"></i><i class="blocked" title="S04"></i><i class="ready" title="H2"></i><i class="blocked" title="S05"></i><i class="blocked" title="S06"></i><i class="blocked" title="S07"></i><i class="blocked" title="S08"></i><i class="blocked" title="S09"></i><i class="blocked" title="S10"></i><i class="blocked" title="S11"></i><i class="ready" title="H3"></i><i class="blocked" title="S12"></i><i class="blocked" title="S13"></i><i class="blocked" title="H4"></i><i class="blocked" title="S14"></i><i class="blocked" title="H5"></i></div>
+<div class="next"><section><h2>You can do now</h2><ul><li><b>H1</b> GitHub protection + Appwrite project <span class="pill ready">Ready</span></li><li><b>H2</b> Plaid + Dwolla sandbox accounts <span class="pill ready">Ready</span></li><li><b>H3</b> Sentry project <span class="pill ready">Ready</span></li></ul></section>
+<section><h2>Claude can do now</h2><ul><li><b>S01</b> Baseline: save WIP, secret guards, CI, green build <span class="pill in-review">In review</span></li></ul></section></div>
+<section class="phase"><div><h2>Foundation</h2><span>0/4 done</span></div><ul class="grid"><li class="card in-review">
+  <div class="top"><b>S01</b><span class="pill">In review</span></div>
+  <p class="what">Baseline: save WIP, secret guards, CI, green build</p>
+  <p class="meta"><span class="who claude">Claude</span></p>
+  <details><summary>Done when</summary><p>CI is green; a test commit of a dummy env file is refused; git ls-files | grep env shows only .env.example.</p><code>chore/baseline</code></details>
+</li><li class="card ready">
+  <div class="top"><b>H1</b><span class="pill">Ready</span></div>
+  <p class="what">GitHub protection + Appwrite project</p>
+  <p class="meta"><span class="who you">You</span> Partly needs S01 merged (GitHub part)</p>
+  
+</li><li class="card blocked">
+  <div class="top"><b>S02</b><span class="pill">Blocked</span></div>
+  <p class="what">Upgrade to Next 16 / React 19</p>
+  <p class="meta"><span class="who claude">Claude</span> Waiting on S01</p>
+  <details><summary>Done when</summary><p>npm run check is green; no critical/high npm audit findings in production deps, or each is explained in the PR; before/after screenshots of every page match on desktop and mobile.</p><code>chore/next-16</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>S03</b><span class="pill">Blocked</span></div>
+  <p class="what">Appwrite schema script + server data layer</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S02, H1</p>
+  <details><summary>Done when</summary><p>a second script run changes nothing; a create/read/delete check on a throwaway row passes.</p><code>feat/appwrite-data-layer</code></details>
+</li></ul></section>
+<section class="phase"><div><h2>Accounts and linking</h2><span>0/4 done</span></div><ul class="grid"><li class="card blocked">
+  <div class="top"><b>S04</b><span class="pill">Blocked</span></div>
+  <p class="what">Auth: sign up, sign in, log out, route guard</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S03</p>
+  <details><summary>Done when</summary><p>logged-out visits to all 4 pages redirect; errors are visible; no PII in logs.</p><code>feat/auth</code></details>
+</li><li class="card ready">
+  <div class="top"><b>H2</b><span class="pill">Ready</span></div>
+  <p class="what">Plaid + Dwolla sandbox accounts</p>
+  <p class="meta"><span class="who you">You</span></p>
+  
+</li><li class="card blocked">
+  <div class="top"><b>S05</b><span class="pill">Blocked</span></div>
+  <p class="what">Link a bank with Plaid</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S04, H2</p>
+  <details><summary>Done when</summary><p>the row exists with an encrypted token, and browser network traffic contains no access token.</p><code>feat/plaid-link</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>S06</b><span class="pill">Blocked</span></div>
+  <p class="what">Dwolla customer + funding source</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S05</p>
+  <details><summary>Done when</summary><p>linking a bank fills fundingSourceUrl; a forced failure can be retried.</p><code>feat/dwolla-funding</code></details>
+</li></ul></section>
+<section class="phase"><div><h2>Bank data and pages</h2><span>0/3 done</span></div><ul class="grid"><li class="card blocked">
+  <div class="top"><b>S07</b><span class="pill">Blocked</span></div>
+  <p class="what">Accounts + transactions data layer</p>
+  <p class="meta"><span class="who claude">Claude</span> Waiting on S05</p>
+  <details><summary>Done when</summary><p>tests pass and a script against the linked sandbox bank returns balances and transactions.</p><code>feat/bank-data</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>S08</b><span class="pill">Blocked</span></div>
+  <p class="what">Home page on real data</p>
+  <p class="meta"><span class="who claude">Claude</span> Waiting on S07</p>
+  <details><summary>Done when</summary><p>it matches Figma at 1440px, works at 375px, and an invalid ?id= is handled safely.</p><code>feat/home</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>S09</b><span class="pill">Blocked</span></div>
+  <p class="what">My Banks + Transaction History</p>
+  <p class="meta"><span class="who claude">Claude</span> Waiting on S08</p>
+  <details><summary>Done when</summary><p>both pages work with 0, 1 and several banks.</p><code>feat/banks-history</code></details>
+</li></ul></section>
+<section class="phase"><div><h2>Transfers</h2><span>0/2 done</span></div><ul class="grid"><li class="card blocked">
+  <div class="top"><b>S10</b><span class="pill">Blocked</span></div>
+  <p class="what">Transfer backend</p>
+  <p class="meta"><span class="who claude">Claude</span> Waiting on S06, S07</p>
+  <details><summary>Done when</summary><p>all pass, and no other exported action can move money or write transactions.</p><code>feat/transfer-api</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>S11</b><span class="pill">Blocked</span></div>
+  <p class="what">Transfer page</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S09, S10</p>
+  <details><summary>Done when</summary><p>sender sees a debit, receiver a credit, and status changes after you process it in Dwolla. Plaid sandbox balances won't change; that's expected.</p><code>feat/transfer-ui</code></details>
+</li></ul></section>
+<section class="phase"><div><h2>Ship</h2><span>0/6 done</span></div><ul class="grid"><li class="card ready">
+  <div class="top"><b>H3</b><span class="pill">Ready</span></div>
+  <p class="what">Sentry project</p>
+  <p class="meta"><span class="who you">You</span></p>
+  
+</li><li class="card blocked">
+  <div class="top"><b>S12</b><span class="pill">Blocked</span></div>
+  <p class="what">Sentry with PII scrubbing</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S04, H3</p>
+  <details><summary>Done when</summary><p>the test route is removed and the app builds without a Sentry token.</p><code>feat/sentry</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>S13</b><span class="pill">Blocked</span></div>
+  <p class="what">E2E tests, states, a11y, mobile</p>
+  <p class="meta"><span class="who claude">Claude</span> Waiting on S11</p>
+  <details><summary>Done when</summary><p>E2E is green in CI and there are no serious accessibility findings.</p><code>test/e2e-polish</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>H4</b><span class="pill">Blocked</span></div>
+  <p class="what">Vercel project + env vars</p>
+  <p class="meta"><span class="who you">You</span> Waiting on S11</p>
+  
+</li><li class="card blocked">
+  <div class="top"><b>S14</b><span class="pill">Blocked</span></div>
+  <p class="what">Deploy + production check</p>
+  <p class="meta"><span class="who both">Claude + you</span> Waiting on S12, S13, H4</p>
+  <details><summary>Done when</summary><p>preview and production build cleanly, and H5 passes.</p><code>chore/deploy</code></details>
+</li><li class="card blocked">
+  <div class="top"><b>H5</b><span class="pill">Blocked</span></div>
+  <p class="what">Production smoke test</p>
+  <p class="meta"><span class="who you">You</span> Waiting on S14</p>
+  
+</li></ul></section>
+<footer>Generated from docs/PLAN.md on 23 December 2026. To refresh: node scripts/progress.mjs</footer>
+</main></body></html>

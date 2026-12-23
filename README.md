@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Dash Bank
 
-## Getting Started
+A banking dashboard demo: link bank accounts, see balances and transactions, and send transfers. It runs on **sandbox services only**. No real money, and please don't enter real personal details.
 
-First, run the development server:
+**Status:** in progress. The page layouts and sign-up form exist; sign-in, bank linking and transfers are still being built. See [docs/PLAN.md](docs/PLAN.md).
+
+## Stack
+
+Next.js, React, TypeScript, Tailwind CSS and Appwrite. Plaid (bank data) and Dwolla (transfers) are planned.
+
+## Run it locally
+
+Needs Node 22.12 or newer.
 
 ```bash
+npm install
+cp .env.example .env   # then fill it in; see docs/HUMAN_SETUP.md
+npm run env:check      # shows which variables are set, never their values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command | What it does |
+|---|---|
+| `npm run check` | Typecheck, lint, test and build |
+| `npm test` | Tests only |
+| `npm run env:check` | Lists which env variables are set |
+| `npm run secrets:check` | Scans tracked files for secrets |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`npm install` also turns on a pre-commit hook that refuses env files and likely secrets.
