@@ -1,0 +1,3 @@
+#!/bin/sh
+# Enabled by the "prepare" script in package.json (core.hooksPath).
+exec node scripts/check-secrets.mjs --staged
